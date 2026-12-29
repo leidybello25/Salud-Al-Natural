@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salud Al Natural · Tienda</title>
+<style>
+  :root { --bg:#F6F3EB; --card:#fff; --p:#4F7D6B; --pd:#3A5F51; --a:#C87D55; --t:#2D3430; --m:#6E7771; --b:#E2DDD2; }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+  body{background:var(--bg);color:var(--t)}
+  header{background:var(--p);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+  .hero{background:#fff;border-bottom:1px solid var(--b);padding:18px;text-align:center}
+  .hero h1{color:var(--pd);font-size:1.5rem}
+  .wrap{max-width:1180px;margin:auto;padding:16px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .chip{border:1px solid var(--b);background:#fff;padding:7px 13px;border-radius:99px;cursor:pointer;font-weight:600}
+  .chip.active{background:var(--p);color:#fff;border-color:var(--p)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+  .card{background:#fff;border:1px solid var(--b);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+  .card img{width:100%;height:150px;object-fit:cover;border-radius:10px;background:#EFECE3}
+  .price{font-size:1.08rem;font-weight:800;color:var(--pd)}
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:6px;background:#E8F5E9;color:var(--pd)}
+  .btn{background:var(--p);color:#fff;border:none;padding:9px 12px;border-radius:9px;font-weight:700;cursor:pointer}
+  .btn-wa{background:#1FA855;width:100%;margin-top:10px}
+  .drawer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;justify-content:flex-end}
+  .drawer.open{display:flex}
+  .panel{background:#fff;width:100%;max-width:390px;height:100%;padding:18px;display:flex;flex-direction:column}
+  .items{flex:1;overflow-y:auto;margin:10px 0}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--b)}
+  input{width:100%;padding:9px;border:1px solid var(--b);border-radius:9px;margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+  <b>🌿 Salud Al Natural</b>
+  <button class="btn" style="background:var(--a)" onclick="toggleCart(true)">🛒 Pedido (<span id="cnt">0</span>)</button>
+</header>
+<section class="hero">
+  <h1>Salud Al Natural</h1>
+  <p style="color:var(--m);margin-top:4px">Productos naturales · Precios en COP · Envío ordenado por WhatsApp</p>
+</section>
+<main class="wrap">
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid">Cargando catálogo...</div>
+</main>
+
+<div class="drawer" id="drawer" onclick="if(event.target===this)toggleCart(false)">
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3>Tu Pedido</h3>
+      <button class="btn" onclick="toggleCart(false)">✕</button>
+    </div>
+    <div class="items" id="cartItems"></div>
+    <input id="cliNombre" placeholder="Tu nombre">
+    <input id="cliDir" placeholder="Barrio / dirección en Colombia">
+    <div style="display:flex;justify-content:space-between;font-size:1.2rem;font-weight:800;margin-top:10px">
+      <span>Total:</span><span id="totalTxt">$0</span>
+    </div>
+    <button class="btn btn-wa" onclick="enviarWA()">📲 Enviar pedido por WhatsApp</button>
+  </div>
+</div>
+
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbw-hFSnN85f7Khlx_5iDiNvgN1OBYmdF-VPSdcHJpiPYy38KvrR9gvXquUz6lgBqha4AA/exec';
+const WA_PHONE = '573000000000'; // Cambia por el WhatsApp de Salud Al Natural (57 + número)
+const fmt = n => '$' + Math.round(Number(n)||0).toLocaleString('es-CO');
+let PRODS = [], CART = [], FILTER = 'Todos';
+
+function toggleCart(open){ document.getElementById('drawer').classList.toggle('open', open); }
+
+async function loadCatalog(){
+  const r = await fetch(API + '?action=catalogo');
+  const d = await r.json();
+  PRODS = (d.productos || []).filter(p => Number(p.stock) > 0);
+  renderFilters(); renderGrid();
+}
+
+function renderFilters(){
+  const tags = ['Todos','Nuevo','Más vendido','Destacado'];
+  document.getElementById('filters').innerHTML = tags.map(t =>
+    `<button class="chip ${FILTER===t?'active':''}" onclick="FILTER='${t}';renderFilters();renderGrid()">${t}</button>`
+  ).join('');
+}
+
+function renderGrid(){
+  const list = FILTER==='Todos' ? PRODS : PRODS.filter(p => String(p.etiqueta).toLowerCase()===FILTER.toLowerCase());
+  document.getElementById('grid').innerHTML = list.length ? list.map(p => `
+    <div class="card">
+      ${p.imagen ? `<img src="${p.imagen}" alt="${p.nombre}">` : `<div style="height:150px;background:#EFECE3;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:2rem">🌿</div>`}
+      ${p.etiqueta ? `<span class="tag">${p.etiqueta}</span>` : ''}
+      <b>${p.nombre}</b>
+      <span class="price">${fmt(p.precio)}</span>
+      <button class="btn" onclick='add("${p.id}")'>Agregar</button>
+    </div>
+  `).join('') : '<p>No hay productos disponibles.</p>';
+}
+
+function add(id){
+  const p = PRODS.find(x => String(x.id)===String(id));
+  if(!p) return;
+  const ex = CART.find(x => x.id===id);
+  if(ex) ex.qty++; else CART.push({id:p.id, nombre:p.nombre, precio:Number(p.precio)||0, qty:1});
+  renderCart();
+}
+
+function renderCart(){
+  document.getElementById('cnt').textContent = CART.reduce((s,c)=>s+c.qty,0);
+  let total = 0;
+  document.getElementById('cartItems').innerHTML = CART.length ? CART.map((c,i)=>{
+    const sub = c.precio*c.qty; total += sub;
+    return `<div class="row"><div><b>${c.nombre}</b><br><small>${fmt(c.precio)} x ${c.qty}</small></div>
+      <div><button class="btn" style="padding:4px 8px" onclick="CART[${i}].qty--;if(!CART[${i}].qty)CART.splice(${i},1);renderCart()">-</button>
+      <button class="btn" style="padding:4px 8px" onclick="CART[${i}].qty++;renderCart()">+</button></div></div>`;
+  }).join('') : '<p style="color:var(--m)">Carrito vacío</p>';
+  document.getElementById('totalTxt').textContent = fmt(total);
+}
+
+function enviarWA(){
+  if(!CART.length) return alert('Agrega al menos un producto');
+  const nom = document.getElementById('cliNombre').value || 'Cliente';
+  const dir = document.getElementById('cliDir').value || 'Por confirmar';
+  let total = 0;
+  const lines = CART.map((c,i)=>{ const s=c.precio*c.qty; total+=s; return `${i+1}. ${c.nombre} x${c.qty} = ${fmt(s)}`; });
+  const msg = `Hola *Salud Al Natural*, quiero hacer este pedido:\nCliente: ${nom}\nDirección: ${dir}\n\n${lines.join('\n')}\n\n*Total: ${fmt(total)}*`;
+  window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+loadCatalog();
+</script>
+</body>
+</html>
