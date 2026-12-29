@@ -9,18 +9,22 @@
   *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
   body{background:var(--bg);color:var(--t)}
   header{background:var(--p);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
-  .hero{background:#fff;border-bottom:1px solid var(--b);padding:18px;text-align:center}
-  .hero h1{color:var(--pd);font-size:1.5rem}
+  .hero{position:relative;height:330px;background:linear-gradient(135deg,#2F4F43,#4F7D6B);overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.52}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,38,32,.35),rgba(24,38,32,.68))}
+  .hero-box{position:relative;z-index:2;padding:20px;max-width:760px}
+  .hero h1{font-size:2.1rem;letter-spacing:.3px}
   .wrap{max-width:1180px;margin:auto;padding:16px}
   .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-  .chip{border:1px solid var(--b);background:#fff;padding:7px 13px;border-radius:99px;cursor:pointer;font-weight:600}
+  .chip{border:1px solid var(--b);background:#fff;padding:7px 14px;border-radius:99px;cursor:pointer;font-weight:600}
   .chip.active{background:var(--p);color:#fff;border-color:var(--p)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
   .card{background:#fff;border:1px solid var(--b);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
-  .card img{width:100%;height:150px;object-fit:cover;border-radius:10px;background:#EFECE3}
+  .thumb{height:145px;border-radius:10px;background:linear-gradient(145deg,#EBF2EE,#F7EFE6);display:flex;align-items:center;justify-content:center;font-size:3rem;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover}
   .price{font-size:1.08rem;font-weight:800;color:var(--pd)}
   .tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:6px;background:#E8F5E9;color:var(--pd)}
-  .btn{background:var(--p);color:#fff;border:none;padding:9px 12px;border-radius:9px;font-weight:700;cursor:pointer}
+  .btn{background:var(--p);color:#fff;border:none;padding:9px 12px;border-radius:9px;font-weight:700;cursor:pointer;margin-top:auto}
   .btn-wa{background:#1FA855;width:100%;margin-top:10px}
   .drawer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;justify-content:flex-end}
   .drawer.open{display:flex}
@@ -33,12 +37,17 @@
 <body>
 <header>
   <b>🌿 Salud Al Natural</b>
-  <button class="btn" style="background:var(--a)" onclick="toggleCart(true)">🛒 Pedido (<span id="cnt">0</span>)</button>
+  <button class="btn" style="background:var(--a);margin-top:0" onclick="toggleCart(true)">🛒 Pedido (<span id="cnt">0</span>)</button>
 </header>
+
 <section class="hero">
-  <h1>Salud Al Natural</h1>
-  <p style="color:var(--m);margin-top:4px">Productos naturales · Precios en COP · Envío ordenado por WhatsApp</p>
+  <img src="./tienda.jpg" alt="Salud Al Natural tienda física" onerror="this.remove()">
+  <div class="hero-box">
+    <h1>Salud Al Natural</h1>
+    <p style="margin-top:8px;font-size:1.05rem">Tienda naturista · Precios en COP · Pedido ordenado por WhatsApp</p>
+  </div>
 </section>
+
 <main class="wrap">
   <div class="filters" id="filters"></div>
   <div class="grid" id="grid">Cargando catálogo...</div>
@@ -48,7 +57,7 @@
   <div class="panel">
     <div style="display:flex;justify-content:space-between;align-items:center">
       <h3>Tu Pedido</h3>
-      <button class="btn" onclick="toggleCart(false)">✕</button>
+      <button class="btn" style="margin-top:0" onclick="toggleCart(false)">✕</button>
     </div>
     <div class="items" id="cartItems"></div>
     <input id="cliNombre" placeholder="Tu nombre">
@@ -62,16 +71,45 @@
 
 <script>
 const API = 'https://script.google.com/macros/s/AKfycbw-hFSnN85f7Khlx_5iDiNvgN1OBYmdF-VPSdcHJpiPYy38KvrR9gvXquUz6lgBqha4AA/exec';
-const WA_PHONE = '573000000000'; // Cambia por el WhatsApp de Salud Al Natural (57 + número)
+const WA_PHONE = '573000000000';
 const fmt = n => '$' + Math.round(Number(n)||0).toLocaleString('es-CO');
+
+const DEMO_PRODS = [
+  {id:'D1',nombre:'Moringa en Cápsulas x90',precio:38000,etiqueta:'Más vendido',emoji:'🌿'},
+  {id:'D2',nombre:'Aceite de Coco Virgen 500ml',precio:42000,etiqueta:'Destacado',emoji:'🥥'},
+  {id:'D3',nombre:'Cúrcuma con Pimienta Negra',precio:34000,etiqueta:'Nuevo',emoji:'🟡'},
+  {id:'D4',nombre:'Espirulina Orgánica 120 caps',precio:46000,etiqueta:'Destacado',emoji:'🟢'},
+  {id:'D5',nombre:'Miel de Abeja Pura 500g',precio:29000,etiqueta:'Más vendido',emoji:'🍯'},
+  {id:'D6',nombre:'Té Verde Matcha 100g',precio:36000,etiqueta:'Nuevo',emoji:'🍵'},
+  {id:'D7',nombre:'Vinagre de Sidra de Manzana',precio:26000,etiqueta:'Más vendido',emoji:'🍎'},
+  {id:'D8',nombre:'Colágeno Hidrolizado 400g',precio:68000,etiqueta:'Destacado',emoji:'✨'},
+  {id:'D9',nombre:'Magnesio Citrato 60 caps',precio:35000,etiqueta:'Nuevo',emoji:'💊'},
+  {id:'D10',nombre:'Propóleo Extracto 30ml',precio:24000,etiqueta:'',emoji:'💧'},
+  {id:'D11',nombre:'Chía Orgánica 500g',precio:19000,etiqueta:'',emoji:'🌾'},
+  {id:'D12',nombre:'Linaza Molida 500g',precio:14000,etiqueta:'',emoji:'🌱'},
+  {id:'D13',nombre:'Ajonjolí Tostado 250g',precio:12000,etiqueta:'',emoji:'🥣'},
+  {id:'D14',nombre:'Infusión Manzanilla & Cidron',precio:11000,etiqueta:'',emoji:'🌼'},
+  {id:'D15',nombre:'Jalea Real Jarabe 250ml',precio:41000,etiqueta:'Nuevo',emoji:'🐝'},
+  {id:'D16',nombre:'Carbón Activado 60 caps',precio:27000,etiqueta:'',emoji:'⚫'},
+  {id:'D17',nombre:'Aloe Vera Gel Natural 300ml',precio:25000,etiqueta:'Destacado',emoji:'🌵'},
+  {id:'D18',nombre:'Aceite Esencial Eucalipto',precio:21000,etiqueta:'',emoji:'🍃'},
+  {id:'D19',nombre:'Omega 3 Natural 90 softgels',precio:49000,etiqueta:'Más vendido',emoji:'🐟'},
+  {id:'D20',nombre:'Granola Artesanal con Frutos',precio:22000,etiqueta:'',emoji:'🥜'}
+];
+
 let PRODS = [], CART = [], FILTER = 'Todos';
 
 function toggleCart(open){ document.getElementById('drawer').classList.toggle('open', open); }
 
 async function loadCatalog(){
-  const r = await fetch(API + '?action=catalogo');
-  const d = await r.json();
-  PRODS = (d.productos || []).filter(p => Number(p.stock) > 0);
+  try {
+    const r = await fetch(API + '?action=catalogo');
+    const d = await r.json();
+    const apiList = (d.productos || []).filter(p => Number(p.stock) > 0);
+    PRODS = apiList.length ? apiList : DEMO_PRODS;
+  } catch (e) {
+    PRODS = DEMO_PRODS;
+  }
   renderFilters(); renderGrid();
 }
 
@@ -83,16 +121,16 @@ function renderFilters(){
 }
 
 function renderGrid(){
-  const list = FILTER==='Todos' ? PRODS : PRODS.filter(p => String(p.etiqueta).toLowerCase()===FILTER.toLowerCase());
-  document.getElementById('grid').innerHTML = list.length ? list.map(p => `
+  const list = FILTER==='Todos' ? PRODS : PRODS.filter(p => String(p.etiqueta||'').toLowerCase()===FILTER.toLowerCase());
+  document.getElementById('grid').innerHTML = list.map(p => `
     <div class="card">
-      ${p.imagen ? `<img src="${p.imagen}" alt="${p.nombre}">` : `<div style="height:150px;background:#EFECE3;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:2rem">🌿</div>`}
+      <div class="thumb">${p.imagen ? `<img src="${p.imagen}" alt="${p.nombre}" onerror="this.parentElement.textContent='${p.emoji||'🌿'}'">` : (p.emoji||'🌿')}</div>
       ${p.etiqueta ? `<span class="tag">${p.etiqueta}</span>` : ''}
       <b>${p.nombre}</b>
       <span class="price">${fmt(p.precio)}</span>
       <button class="btn" onclick='add("${p.id}")'>Agregar</button>
     </div>
-  `).join('') : '<p>No hay productos disponibles.</p>';
+  `).join('');
 }
 
 function add(id){
@@ -109,8 +147,8 @@ function renderCart(){
   document.getElementById('cartItems').innerHTML = CART.length ? CART.map((c,i)=>{
     const sub = c.precio*c.qty; total += sub;
     return `<div class="row"><div><b>${c.nombre}</b><br><small>${fmt(c.precio)} x ${c.qty}</small></div>
-      <div><button class="btn" style="padding:4px 8px" onclick="CART[${i}].qty--;if(!CART[${i}].qty)CART.splice(${i},1);renderCart()">-</button>
-      <button class="btn" style="padding:4px 8px" onclick="CART[${i}].qty++;renderCart()">+</button></div></div>`;
+      <div><button class="btn" style="padding:4px 8px;margin-top:0" onclick="CART[${i}].qty--;if(!CART[${i}].qty)CART.splice(${i},1);renderCart()">-</button>
+      <button class="btn" style="padding:4px 8px;margin-top:0" onclick="CART[${i}].qty++;renderCart()">+</button></div></div>`;
   }).join('') : '<p style="color:var(--m)">Carrito vacío</p>';
   document.getElementById('totalTxt').textContent = fmt(total);
 }
