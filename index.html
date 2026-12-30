@@ -8,38 +8,39 @@
   :root { --bg:#F6F3EB; --card:#FFFFFF; --p:#3B5E4F; --pd:#2B463B; --a:#B56B45; --t:#232926; --m:#66706A; --b:#DFD9CE; }
   *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
   body{background:var(--bg);color:var(--t)}
-  header{background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--b);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
-  .brand{font-size:1.15rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pd)}
-  .hero{position:relative;height:360px;background:#232926;overflow:hidden;display:flex;align-items:flex-end}
+  header{background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--b);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+  .brand{font-size:1rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pd)}
+  .hero{position:relative;height:260px;background:#232926;overflow:hidden;display:flex;align-items:flex-end}
   .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78}
   .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,26,23,.15),rgba(20,26,23,.78))}
-  .hero-box{position:relative;z-index:2;width:100%;max-width:1240px;margin:auto;padding:28px 24px;color:#fff}
-  .hero h1{font-size:2.2rem;font-weight:600;letter-spacing:.02em}
-  .hero p{margin-top:6px;font-size:1rem;color:rgba(255,255,255,.88);font-weight:400}
-  .wrap{max-width:1240px;margin:auto;padding:28px 20px}
-  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;align-items:center}
-  .chip{border:1px solid var(--b);background:transparent;color:var(--m);padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:600;font-size:.9rem;transition:.18s}
-  .chip:hover{border-color:var(--p);color:var(--p)}
+  .hero-box{position:relative;z-index:2;width:100%;max-width:1240px;margin:auto;padding:20px 16px;color:#fff}
+  .hero h1{font-size:1.8rem;font-weight:600}
+  .hero p{margin-top:4px;font-size:.92rem;color:rgba(255,255,255,.9)}
+  .wrap{max-width:1240px;margin:auto;padding:14px 10px}
+  .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  .chip{border:1px solid var(--b);background:#fff;color:var(--m);padding:6px 12px;border-radius:6px;cursor:pointer;font-weight:600;font-size:.82rem}
   .chip.active{background:var(--p);color:#fff;border-color:var(--p)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:20px}
-  .card{background:var(--card);border:1px solid var(--b);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;transition:.2s}
-  .card:hover{border-color:#C6BEB0;box-shadow:0 10px 24px rgba(35,41,38,.06);transform:translateY(-2px)}
-  .thumb{height:165px;border-radius:7px;background:#F2EFE8;border:1px solid #ECE7DD;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--p);font-size:1.35rem;font-weight:600;letter-spacing:.18em}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  @media(min-width:768px){.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}.wrap{padding:24px 20px}}
+  .card{background:var(--card);border:1px solid var(--b);border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:.15s}
+  .card:hover{border-color:var(--p);transform:translateY(-2px)}
+  .thumb{aspect-ratio:1/1;border-radius:6px;background:#F2EFE8;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--p);font-weight:700;font-size:.85rem}
   .thumb img{width:100%;height:100%;object-fit:cover}
-  .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:4px;background:#EEF3F0;color:var(--pd);width:fit-content}
-  .prod-title{font-size:1.02rem;font-weight:600;color:var(--t);line-height:1.35}
-  .price{font-size:1.15rem;font-weight:700;color:var(--pd);margin-top:auto}
-  .btn{background:var(--pd);color:#fff;border:1px solid var(--pd);padding:10px 14px;border-radius:6px;font-weight:600;font-size:.9rem;letter-spacing:.03em;cursor:pointer;transition:.15s}
-  .btn:hover{background:var(--p);border-color:var(--p)}
-  .btn-accent{background:var(--a);border-color:var(--a)}
-  .btn-accent:hover{background:#9E5B39;border-color:#9E5B39}
-  .btn-wa{background:#1F8A4C;border-color:#1F8A4C;width:100%;margin-top:12px}
-  .drawer{display:none;position:fixed;inset:0;background:rgba(20,26,23,.5);z-index:50;justify-content:flex-end}
-  .drawer.open{display:flex}
-  .panel{background:#fff;width:100%;max-width:400px;height:100%;padding:22px;display:flex;flex-direction:column;border-left:1px solid var(--b)}
-  .items{flex:1;overflow-y:auto;margin:12px 0}
-  .row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--b)}
-  input{width:100%;padding:10px 12px;border:1px solid var(--b);border-radius:6px;margin-top:8px;font-size:.95rem}
+  .tag{font-size:.58rem;font-weight:700;text-transform:uppercase;padding:2px 4px;border-radius:3px;background:#EEF3F0;color:var(--pd);width:fit-content;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .prod-title{font-size:.72rem;font-weight:600;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .price{font-size:.78rem;font-weight:700;color:var(--pd);margin-top:auto}
+  .btn{background:var(--pd);color:#fff;border:1px solid var(--pd);padding:6px 8px;border-radius:6px;font-weight:600;font-size:.72rem;cursor:pointer}
+  .btn-accent{background:var(--a);border-color:var(--a);padding:8px 12px;font-size:.85rem}
+  .btn-wa{background:#1F8A4C;border-color:#1F8A4C;width:100%;padding:11px;font-size:.92rem}
+  .drawer,.modal{display:none;position:fixed;inset:0;background:rgba(20,26,23,.6);z-index:50;align-items:center;justify-content:center}
+  .drawer.open{display:flex;justify-content:flex-end}
+  .modal.open{display:flex;padding:14px}
+  .panel{background:#fff;width:100%;max-width:390px;height:100%;padding:20px;display:flex;flex-direction:column}
+  .modal-box{background:#fff;width:100%;max-width:460px;border-radius:12px;padding:18px;max-height:90vh;overflow-y:auto}
+  .modal-box img{width:100%;max-height:280px;object-fit:contain;background:#F2EFE8;border-radius:8px;margin-bottom:12px}
+  .items{flex:1;overflow-y:auto;margin:10px 0}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--b)}
+  input{width:100%;padding:9px 11px;border:1px solid var(--b);border-radius:6px;margin-top:8px;font-size:.92rem}
 </style>
 </head>
 <body>
@@ -49,10 +50,10 @@
 </header>
 
 <section class="hero">
-  <img id="heroImg" src="./tienda.jpg?v=5" alt="Salud Al Natural tienda física">
+  <img id="heroImg" src="./tienda.jpg?v=7" alt="Salud Al Natural">
   <div class="hero-box">
     <h1>Salud Al Natural</h1>
-    <p>Tienda naturista · Precios en COP · Pedido ordenado por WhatsApp</p>
+    <p>Tienda naturista · Precios en COP · Pedido por WhatsApp</p>
   </div>
 </section>
 
@@ -61,19 +62,23 @@
   <div class="grid" id="grid">Cargando catálogo...</div>
 </main>
 
+<div class="modal" id="prodModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box" id="prodModalBody"></div>
+</div>
+
 <div class="drawer" id="drawer" onclick="if(event.target===this)toggleCart(false)">
   <div class="panel">
     <div style="display:flex;justify-content:space-between;align-items:center">
       <h3>Tu Pedido</h3>
-      <button class="btn" style="padding:6px 10px" onclick="toggleCart(false)">Cerrar</button>
+      <button class="btn" onclick="toggleCart(false)">Cerrar</button>
     </div>
     <div class="items" id="cartItems"></div>
     <input id="cliNombre" placeholder="Tu nombre">
     <input id="cliDir" placeholder="Barrio / dirección en Colombia">
-    <div style="display:flex;justify-content:space-between;font-size:1.15rem;font-weight:700;margin-top:12px">
+    <div style="display:flex;justify-content:space-between;font-size:1.15rem;font-weight:700;margin-top:10px">
       <span>Total</span><span id="totalTxt">$0</span>
     </div>
-    <button class="btn btn-wa" onclick="enviarWA()">Enviar pedido por WhatsApp</button>
+    <button class="btn btn-wa" style="margin-top:12px" onclick="enviarWA()">Enviar pedido por WhatsApp</button>
   </div>
 </div>
 
@@ -81,80 +86,73 @@
 const API = 'https://script.google.com/macros/s/AKfycbw-hFSnN85f7Khlx_5iDiNvgN1OBYmdF-VPSdcHJpiPYy38KvrR9gvXquUz6lgBqha4AA/exec';
 const WA_PHONE = '573000000000';
 const fmt = n => '$' + Math.round(Number(n)||0).toLocaleString('es-CO');
+const initials = s => String(s||'SN').split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+
+function fixImgUrl(u) {
+  u = String(u||'').trim();
+  const m = u.match(/\/d\/([a-zA-Z0-9_-]+)/) || u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  return (u.includes('drive.google.com') && m) ? 'https://lh3.googleusercontent.com/d/' + m[1] : u;
+}
 
 (() => {
   const img = document.getElementById('heroImg');
-  const candidates = ['./tienda.jpg?v=5', './tienda.jpg.jpg?v=5', './Tienda.jpg?v=5'];
-  let idx = 0;
-  img.onerror = () => { idx++; if (idx < candidates.length) img.src = candidates[idx]; else img.remove(); };
+  const cands = ['./tienda.jpg?v=7','./tienda.jpg.jpg?v=7','./Tienda.jpg?v=7'];
+  let i = 0;
+  img.onerror = () => { i++; if(i<cands.length) img.src=cands[i]; else img.remove(); };
 })();
 
-const SEED_PRODS = [
-  ['Moringa en Cápsulas x90','Suplementos',22000,38000,15,'Más vendido'],
-  ['Aceite de Coco Virgen 500ml','Aceites',25000,42000,12,'Destacado'],
-  ['Cúrcuma con Pimienta Negra','Suplementos',19000,34000,18,'Nuevo'],
-  ['Espirulina Orgánica 120 caps','Suplementos',28000,46000,10,'Destacado'],
-  ['Miel de Abeja Pura 500g','Alimentos',17000,29000,20,'Más vendido'],
-  ['Té Verde Matcha 100g','Infusiones',21000,36000,14,'Nuevo'],
-  ['Vinagre de Sidra de Manzana','Alimentos',15000,26000,16,'Más vendido'],
-  ['Colágeno Hidrolizado 400g','Suplementos',42000,68000,8,'Destacado'],
-  ['Magnesio Citrato 60 caps','Suplementos',20000,35000,15,'Nuevo'],
-  ['Propóleo Extracto 30ml','Gotas',13000,24000,12,''],
-  ['Chía Orgánica 500g','Semillas',11000,19000,25,''],
-  ['Linaza Molida 500g','Semillas',8000,14000,22,''],
-  ['Ajonjolí Tostado 250g','Semillas',7000,12000,18,''],
-  ['Infusión Manzanilla & Cidron','Infusiones',6000,11000,30,''],
-  ['Jalea Real Jarabe 250ml','Jarabes',25000,41000,9,'Nuevo'],
-  ['Carbón Activado 60 caps','Suplementos',15000,27000,11,''],
-  ['Aloe Vera Gel Natural 300ml','Cuidado',14000,25000,13,'Destacado'],
-  ['Aceite Esencial Eucalipto','Aromaterapia',12000,21000,16,''],
-  ['Omega 3 Natural 90 softgels','Suplementos',30000,49000,14,'Más vendido'],
-  ['Granola Artesanal con Frutos','Alimentos',13000,22000,19,'']
-];
-
 let PRODS = [], CART = [], FILTER = 'Todos';
-const initials = s => String(s||'SN').split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-function toggleCart(open){ document.getElementById('drawer').classList.toggle('open', open); }
+const toggleCart = o => document.getElementById('drawer').classList.toggle('open', o);
+const closeModal = () => document.getElementById('prodModal').classList.remove('open');
 
 async function loadCatalog(){
   try {
     const r = await fetch(API + '?action=catalogo');
     const d = await r.json();
     PRODS = (d.productos || []).filter(p => Number(p.stock) > 0);
-  } catch (e) { PRODS = []; }
+  } catch(e){ PRODS = []; }
   renderFilters(); renderGrid();
-}
-
-async function seedInventario(){
-  if (!confirm('¿Cargar 20 productos naturales de prueba a tu Google Sheet (Inventario)?')) return;
-  for (let i = 0; i < SEED_PRODS.length; i++) {
-    const [nombre, categoria, costo, precio, stock, etiqueta] = SEED_PRODS[i];
-    await fetch(API, { method: 'POST', body: JSON.stringify({
-      action:'saveProducto', id:'DEMO-'+(i+1), nombre, categoria, proveedor:'Demo Colombia',
-      costo, precio, stock, stockMin:5, vencimiento:'2027-12-31', etiqueta, visibleWeb:true, imagen:''
-    })});
-  }
-  alert('20 productos cargados al Inventario.'); loadCatalog();
 }
 
 function renderFilters(){
   const tags = ['Todos','Nuevo','Más vendido','Destacado'];
-  const btns = tags.map(t => `<button class="chip ${FILTER===t?'active':''}" onclick="FILTER='${t}';renderFilters();renderGrid()">${t}</button>`).join('');
-  const seedBtn = PRODS.length ? '' : `<button class="chip" style="border-color:var(--a);color:var(--a)" onclick="seedInventario()">+ Cargar 20 demo al Sheet</button>`;
-  document.getElementById('filters').innerHTML = btns + seedBtn;
+  document.getElementById('filters').innerHTML = tags.map(t =>
+    `<button class="chip ${FILTER===t?'active':''}" onclick="FILTER='${t}';renderFilters();renderGrid()">${t}</button>`
+  ).join('');
 }
 
 function renderGrid(){
   const list = FILTER==='Todos' ? PRODS : PRODS.filter(p => String(p.etiqueta||'').toLowerCase()===FILTER.toLowerCase());
-  document.getElementById('grid').innerHTML = list.length ? list.map(p => `
-    <div class="card">
-      <div class="thumb">${p.imagen ? `<img src="${p.imagen}" alt="${p.nombre}" onerror="this.parentElement.textContent='${initials(p.nombre)}'">` : initials(p.nombre)}</div>
+  document.getElementById('grid').innerHTML = list.length ? list.map(p => {
+    const imgSrc = fixImgUrl(p.imagen);
+    return `<div class="card" onclick='openProd("${p.id}")'>
+      <div class="thumb">${imgSrc ? `<img src="${imgSrc}" alt="${p.nombre}" onerror="this.parentElement.textContent='${initials(p.nombre)}'">` : initials(p.nombre)}</div>
       ${p.etiqueta ? `<span class="tag">${p.etiqueta}</span>` : ''}
       <div class="prod-title">${p.nombre}</div>
       <div class="price">${fmt(p.precio)}</div>
-      <button class="btn" onclick='add("${p.id}")'>Agregar al pedido</button>
+      <button class="btn" onclick='event.stopPropagation();add("${p.id}")'>Agregar</button>
+    </div>`;
+  }).join('') : '<p>No hay productos disponibles.</p>';
+}
+
+function openProd(id){
+  const p = PRODS.find(x => String(x.id)===String(id));
+  if(!p) return;
+  const imgSrc = fixImgUrl(p.imagen);
+  document.getElementById('prodModalBody').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span class="tag">${p.etiqueta || p.categoria || 'Natural'}</span>
+      <button class="btn" onclick="closeModal()">Cerrar</button>
     </div>
-  `).join('') : '<p>Inventario vacío en la web. Usa <b>+ Cargar 20 demo al Sheet</b> o agrega productos desde <code>pos.html</code>.</p>';
+    ${imgSrc ? `<img src="${imgSrc}" alt="${p.nombre}">` : ''}
+    <h2 style="font-size:1.25rem">${p.nombre}</h2>
+    <p style="color:var(--m);font-size:.9rem;margin-top:4px">Categoría: ${p.categoria || 'General'} · Stock: ${p.stock}</p>
+    ${p.vencimiento ? `<p style="color:var(--m);font-size:.86rem">Vence: ${p.vencimiento}</p>` : ''}
+    ${p.notas ? `<p style="margin-top:8px;font-size:.92rem">${p.notas}</p>` : ''}
+    <div style="font-size:1.4rem;font-weight:800;color:var(--pd);margin:14px 0">${fmt(p.precio)}</div>
+    <button class="btn btn-wa" onclick='add("${p.id}");closeModal();toggleCart(true)'>Agregar al pedido</button>
+  `;
+  document.getElementById('prodModal').classList.add('open');
 }
 
 function add(id){
@@ -171,8 +169,8 @@ function renderCart(){
   document.getElementById('cartItems').innerHTML = CART.length ? CART.map((c,i)=>{
     const sub = c.precio*c.qty; total += sub;
     return `<div class="row"><div><b>${c.nombre}</b><br><small>${fmt(c.precio)} x ${c.qty}</small></div>
-      <div><button class="btn" style="padding:4px 9px" onclick="CART[${i}].qty--;if(!CART[${i}].qty)CART.splice(${i},1);renderCart()">-</button>
-      <button class="btn" style="padding:4px 9px" onclick="CART[${i}].qty++;renderCart()">+</button></div></div>`;
+      <div><button class="btn" onclick="CART[${i}].qty--;if(!CART[${i}].qty)CART.splice(${i},1);renderCart()">-</button>
+      <button class="btn" onclick="CART[${i}].qty++;renderCart()">+</button></div></div>`;
   }).join('') : '<p style="color:var(--m)">Carrito vacío</p>';
   document.getElementById('totalTxt').textContent = fmt(total);
 }
