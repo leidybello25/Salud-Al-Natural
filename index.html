@@ -5,46 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Salud Al Natural · Tienda</title>
 <style>
-  :root { --bg:#F6F3EB; --card:#fff; --p:#4F7D6B; --pd:#3A5F51; --a:#C87D55; --t:#2D3430; --m:#6E7771; --b:#E2DDD2; }
+  :root { --bg:#F6F3EB; --card:#fff; --p:#4F7D6B; --pd:#3A5F51; --a:#C87D55; --t:#2D3430; --m:#5A625E; --b:#E2DDD2; }
   *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
   body{background:var(--bg);color:var(--t)}
-  header{background:var(--p);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
-  .hero{position:relative;height:330px;background:linear-gradient(135deg,#2F4F43,#4F7D6B);overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
-  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.52}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,38,32,.35),rgba(24,38,32,.68))}
-  .hero-box{position:relative;z-index:2;padding:20px;max-width:760px}
-  .hero h1{font-size:2.1rem;letter-spacing:.3px}
-  .wrap{max-width:1180px;margin:auto;padding:16px}
-  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-  .chip{border:1px solid var(--b);background:#fff;padding:7px 14px;border-radius:99px;cursor:pointer;font-weight:600}
+  header{background:var(--p);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+  .hero{position:relative;height:360px;background:#EBF2EE;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;text-align:center}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1}
+  .hero-box{position:relative;z-index:2;width:100%;padding:20px 18px;background:rgba(255,255,255,.92);backdrop-filter:blur(4px);border-top:2px solid var(--p)}
+  .hero h1{font-size:2.35rem;color:var(--pd);font-weight:800;line-height:1.1}
+  .hero p{margin-top:6px;font-size:1.15rem;color:var(--t);font-weight:600}
+  .wrap{max-width:1240px;margin:auto;padding:18px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+  .chip{border:1px solid var(--b);background:#fff;padding:9px 16px;border-radius:99px;cursor:pointer;font-weight:700;font-size:.98rem}
   .chip.active{background:var(--p);color:#fff;border-color:var(--p)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
-  .card{background:#fff;border:1px solid var(--b);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
-  .thumb{height:145px;border-radius:10px;background:linear-gradient(145deg,#EBF2EE,#F7EFE6);display:flex;align-items:center;justify-content:center;font-size:3rem;overflow:hidden}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px}
+  .card{background:#fff;border:1px solid var(--b);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:9px}
+  .thumb{height:150px;border-radius:10px;background:linear-gradient(145deg,#EBF2EE,#F7EFE6);display:flex;align-items:center;justify-content:center;font-size:3.2rem;overflow:hidden}
   .thumb img{width:100%;height:100%;object-fit:cover}
-  .price{font-size:1.08rem;font-weight:800;color:var(--pd)}
-  .tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:6px;background:#E8F5E9;color:var(--pd)}
-  .btn{background:var(--p);color:#fff;border:none;padding:9px 12px;border-radius:9px;font-weight:700;cursor:pointer;margin-top:auto}
+  .prod-title{font-size:1.12rem;font-weight:800;color:var(--t);line-height:1.25}
+  .price{font-size:1.28rem;font-weight:800;color:var(--pd)}
+  .tag{display:inline-block;font-size:.86rem;font-weight:700;padding:3px 10px;border-radius:7px;background:#E8F5E9;color:var(--pd);width:fit-content}
+  .btn{background:var(--p);color:#fff;border:none;padding:11px 14px;border-radius:10px;font-weight:700;font-size:1rem;cursor:pointer;margin-top:auto}
   .btn-wa{background:#1FA855;width:100%;margin-top:10px}
   .drawer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;justify-content:flex-end}
   .drawer.open{display:flex}
-  .panel{background:#fff;width:100%;max-width:390px;height:100%;padding:18px;display:flex;flex-direction:column}
+  .panel{background:#fff;width:100%;max-width:400px;height:100%;padding:18px;display:flex;flex-direction:column}
   .items{flex:1;overflow-y:auto;margin:10px 0}
-  .row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--b)}
-  input{width:100%;padding:9px;border:1px solid var(--b);border-radius:9px;margin-top:6px}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--b)}
+  input{width:100%;padding:10px;border:1px solid var(--b);border-radius:9px;margin-top:6px;font-size:1rem}
 </style>
 </head>
 <body>
 <header>
-  <b>🌿 Salud Al Natural</b>
+  <b style="font-size:1.25rem">🌿 Salud Al Natural</b>
   <button class="btn" style="background:var(--a);margin-top:0" onclick="toggleCart(true)">🛒 Pedido (<span id="cnt">0</span>)</button>
 </header>
 
 <section class="hero">
-  <img src="./tienda.jpg" alt="Salud Al Natural tienda física" onerror="this.remove()">
+  <img id="heroImg" src="./tienda.jpg?v=4" alt="Salud Al Natural tienda física">
   <div class="hero-box">
     <h1>Salud Al Natural</h1>
-    <p style="margin-top:8px;font-size:1.05rem">Tienda naturista · Precios en COP · Pedido ordenado por WhatsApp</p>
+    <p>Tienda naturista· Pedido ordenado por WhatsApp</p>
   </div>
 </section>
 
@@ -62,7 +63,7 @@
     <div class="items" id="cartItems"></div>
     <input id="cliNombre" placeholder="Tu nombre">
     <input id="cliDir" placeholder="Barrio / dirección en Colombia">
-    <div style="display:flex;justify-content:space-between;font-size:1.2rem;font-weight:800;margin-top:10px">
+    <div style="display:flex;justify-content:space-between;font-size:1.25rem;font-weight:800;margin-top:10px">
       <span>Total:</span><span id="totalTxt">$0</span>
     </div>
     <button class="btn btn-wa" onclick="enviarWA()">📲 Enviar pedido por WhatsApp</button>
@@ -74,27 +75,39 @@ const API = 'https://script.google.com/macros/s/AKfycbw-hFSnN85f7Khlx_5iDiNvgN1O
 const WA_PHONE = '573000000000';
 const fmt = n => '$' + Math.round(Number(n)||0).toLocaleString('es-CO');
 
-const DEMO_PRODS = [
-  {id:'D1',nombre:'Moringa en Cápsulas x90',precio:38000,etiqueta:'Más vendido',emoji:'🌿'},
-  {id:'D2',nombre:'Aceite de Coco Virgen 500ml',precio:42000,etiqueta:'Destacado',emoji:'🥥'},
-  {id:'D3',nombre:'Cúrcuma con Pimienta Negra',precio:34000,etiqueta:'Nuevo',emoji:'🟡'},
-  {id:'D4',nombre:'Espirulina Orgánica 120 caps',precio:46000,etiqueta:'Destacado',emoji:'🟢'},
-  {id:'D5',nombre:'Miel de Abeja Pura 500g',precio:29000,etiqueta:'Más vendido',emoji:'🍯'},
-  {id:'D6',nombre:'Té Verde Matcha 100g',precio:36000,etiqueta:'Nuevo',emoji:'🍵'},
-  {id:'D7',nombre:'Vinagre de Sidra de Manzana',precio:26000,etiqueta:'Más vendido',emoji:'🍎'},
-  {id:'D8',nombre:'Colágeno Hidrolizado 400g',precio:68000,etiqueta:'Destacado',emoji:'✨'},
-  {id:'D9',nombre:'Magnesio Citrato 60 caps',precio:35000,etiqueta:'Nuevo',emoji:'💊'},
-  {id:'D10',nombre:'Propóleo Extracto 30ml',precio:24000,etiqueta:'',emoji:'💧'},
-  {id:'D11',nombre:'Chía Orgánica 500g',precio:19000,etiqueta:'',emoji:'🌾'},
-  {id:'D12',nombre:'Linaza Molida 500g',precio:14000,etiqueta:'',emoji:'🌱'},
-  {id:'D13',nombre:'Ajonjolí Tostado 250g',precio:12000,etiqueta:'',emoji:'🥣'},
-  {id:'D14',nombre:'Infusión Manzanilla & Cidron',precio:11000,etiqueta:'',emoji:'🌼'},
-  {id:'D15',nombre:'Jalea Real Jarabe 250ml',precio:41000,etiqueta:'Nuevo',emoji:'🐝'},
-  {id:'D16',nombre:'Carbón Activado 60 caps',precio:27000,etiqueta:'',emoji:'⚫'},
-  {id:'D17',nombre:'Aloe Vera Gel Natural 300ml',precio:25000,etiqueta:'Destacado',emoji:'🌵'},
-  {id:'D18',nombre:'Aceite Esencial Eucalipto',precio:21000,etiqueta:'',emoji:'🍃'},
-  {id:'D19',nombre:'Omega 3 Natural 90 softgels',precio:49000,etiqueta:'Más vendido',emoji:'🐟'},
-  {id:'D20',nombre:'Granola Artesanal con Frutos',precio:22000,etiqueta:'',emoji:'🥜'}
+// Prueba rutas comunes de imagen en GitHub Pages
+(() => {
+  const img = document.getElementById('heroImg');
+  const candidates = ['./tienda.jpg?v=4', './tienda.jpg.jpg?v=4', './Tienda.jpg?v=4'];
+  let idx = 0;
+  img.onerror = () => {
+    idx++;
+    if (idx < candidates.length) img.src = candidates[idx];
+    else img.remove();
+  };
+})();
+
+const SEED_PRODS = [
+  ['Moringa en Cápsulas x90','Suplementos',22000,38000,15,'Más vendido'],
+  ['Aceite de Coco Virgen 500ml','Aceites',25000,42000,12,'Destacado'],
+  ['Cúrcuma con Pimienta Negra','Suplementos',19000,34000,18,'Nuevo'],
+  ['Espirulina Orgánica 120 caps','Suplementos',28000,46000,10,'Destacado'],
+  ['Miel de Abeja Pura 500g','Alimentos',17000,29000,20,'Más vendido'],
+  ['Té Verde Matcha 100g','Infusiones',21000,36000,14,'Nuevo'],
+  ['Vinagre de Sidra de Manzana','Alimentos',15000,26000,16,'Más vendido'],
+  ['Colágeno Hidrolizado 400g','Suplementos',42000,68000,8,'Destacado'],
+  ['Magnesio Citrato 60 caps','Suplementos',20000,35000,15,'Nuevo'],
+  ['Propóleo Extracto 30ml','Gotas',13000,24000,12,''],
+  ['Chía Orgánica 500g','Semillas',11000,19000,25,''],
+  ['Linaza Molida 500g','Semillas',8000,14000,22,''],
+  ['Ajonjolí Tostado 250g','Semillas',7000,12000,18,''],
+  ['Infusión Manzanilla & Cidron','Infusiones',6000,11000,30,''],
+  ['Jalea Real Jarabe 250ml','Jarabes',25000,41000,9,'Nuevo'],
+  ['Carbón Activado 60 caps','Suplementos',15000,27000,11,''],
+  ['Aloe Vera Gel Natural 300ml','Cuidado',14000,25000,13,'Destacado'],
+  ['Aceite Esencial Eucalipto','Aromaterapia',12000,21000,16,''],
+  ['Omega 3 Natural 90 softgels','Suplementos',30000,49000,14,'Más vendido'],
+  ['Granola Artesanal con Frutos','Alimentos',13000,22000,19,'']
 ];
 
 let PRODS = [], CART = [], FILTER = 'Todos';
@@ -105,32 +118,52 @@ async function loadCatalog(){
   try {
     const r = await fetch(API + '?action=catalogo');
     const d = await r.json();
-    const apiList = (d.productos || []).filter(p => Number(p.stock) > 0);
-    PRODS = apiList.length ? apiList : DEMO_PRODS;
+    PRODS = (d.productos || []).filter(p => Number(p.stock) > 0);
   } catch (e) {
-    PRODS = DEMO_PRODS;
+    PRODS = [];
   }
   renderFilters(); renderGrid();
 }
 
+async function seedInventario(){
+  if (!confirm('¿Cargar 20 productos naturales de prueba a tu Google Sheet (Inventario)?')) return;
+  for (let i = 0; i < SEED_PRODS.length; i++) {
+    const [nombre, categoria, costo, precio, stock, etiqueta] = SEED_PRODS[i];
+    await fetch(API, {
+      method: 'POST',
+      body: JSON.stringify({
+        action: 'saveProducto',
+        id: 'DEMO-' + (i + 1),
+        nombre, categoria, proveedor: 'Demo Colombia',
+        costo, precio, stock, stockMin: 5,
+        vencimiento: '2027-12-31', etiqueta, visibleWeb: true, imagen: ''
+      })
+    });
+  }
+  alert('20 productos cargados al Inventario. Ya puedes editarlos o borrarlos desde pos.html o Google Sheets.');
+  loadCatalog();
+}
+
 function renderFilters(){
   const tags = ['Todos','Nuevo','Más vendido','Destacado'];
-  document.getElementById('filters').innerHTML = tags.map(t =>
+  const btns = tags.map(t =>
     `<button class="chip ${FILTER===t?'active':''}" onclick="FILTER='${t}';renderFilters();renderGrid()">${t}</button>`
   ).join('');
+  const seedBtn = PRODS.length ? '' : `<button class="chip" style="border-color:var(--a);color:var(--a)" onclick="seedInventario()">+ Cargar 20 demo al Sheet</button>`;
+  document.getElementById('filters').innerHTML = btns + seedBtn;
 }
 
 function renderGrid(){
   const list = FILTER==='Todos' ? PRODS : PRODS.filter(p => String(p.etiqueta||'').toLowerCase()===FILTER.toLowerCase());
-  document.getElementById('grid').innerHTML = list.map(p => `
+  document.getElementById('grid').innerHTML = list.length ? list.map(p => `
     <div class="card">
-      <div class="thumb">${p.imagen ? `<img src="${p.imagen}" alt="${p.nombre}" onerror="this.parentElement.textContent='${p.emoji||'🌿'}'">` : (p.emoji||'🌿')}</div>
+      <div class="thumb">${p.imagen ? `<img src="${p.imagen}" alt="${p.nombre}" onerror="this.parentElement.textContent='🌿'">` : '🌿'}</div>
       ${p.etiqueta ? `<span class="tag">${p.etiqueta}</span>` : ''}
-      <b>${p.nombre}</b>
+      <div class="prod-title">${p.nombre}</div>
       <span class="price">${fmt(p.precio)}</span>
       <button class="btn" onclick='add("${p.id}")'>Agregar</button>
     </div>
-  `).join('');
+  `).join('') : '<p>Inventario vacío en la web. Usa <b>+ Cargar 20 demo al Sheet</b> o agrega productos desde <code>pos.html</code>.</p>';
 }
 
 function add(id){
