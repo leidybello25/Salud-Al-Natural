@@ -5,47 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Salud Al Natural · Tienda</title>
 <style>
-  :root { --bg:#F6F3EB; --card:#fff; --p:#4F7D6B; --pd:#3A5F51; --a:#C87D55; --t:#2D3430; --m:#5A625E; --b:#E2DDD2; }
+  :root { --bg:#F6F3EB; --card:#FFFFFF; --p:#3B5E4F; --pd:#2B463B; --a:#B56B45; --t:#232926; --m:#66706A; --b:#DFD9CE; }
   *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
   body{background:var(--bg);color:var(--t)}
-  header{background:var(--p);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
-  .hero{position:relative;height:360px;background:#EBF2EE;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;text-align:center}
-  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1}
-  .hero-box{position:relative;z-index:2;width:100%;padding:20px 18px;background:rgba(255,255,255,.92);backdrop-filter:blur(4px);border-top:2px solid var(--p)}
-  .hero h1{font-size:2.35rem;color:var(--pd);font-weight:800;line-height:1.1}
-  .hero p{margin-top:6px;font-size:1.15rem;color:var(--t);font-weight:600}
-  .wrap{max-width:1240px;margin:auto;padding:18px}
-  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
-  .chip{border:1px solid var(--b);background:#fff;padding:9px 16px;border-radius:99px;cursor:pointer;font-weight:700;font-size:.98rem}
+  header{background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--b);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+  .brand{font-size:1.15rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pd)}
+  .hero{position:relative;height:360px;background:#232926;overflow:hidden;display:flex;align-items:flex-end}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,26,23,.15),rgba(20,26,23,.78))}
+  .hero-box{position:relative;z-index:2;width:100%;max-width:1240px;margin:auto;padding:28px 24px;color:#fff}
+  .hero h1{font-size:2.2rem;font-weight:600;letter-spacing:.02em}
+  .hero p{margin-top:6px;font-size:1rem;color:rgba(255,255,255,.88);font-weight:400}
+  .wrap{max-width:1240px;margin:auto;padding:28px 20px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;align-items:center}
+  .chip{border:1px solid var(--b);background:transparent;color:var(--m);padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:600;font-size:.9rem;transition:.18s}
+  .chip:hover{border-color:var(--p);color:var(--p)}
   .chip.active{background:var(--p);color:#fff;border-color:var(--p)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px}
-  .card{background:#fff;border:1px solid var(--b);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:9px}
-  .thumb{height:150px;border-radius:10px;background:linear-gradient(145deg,#EBF2EE,#F7EFE6);display:flex;align-items:center;justify-content:center;font-size:3.2rem;overflow:hidden}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--b);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;transition:.2s}
+  .card:hover{border-color:#C6BEB0;box-shadow:0 10px 24px rgba(35,41,38,.06);transform:translateY(-2px)}
+  .thumb{height:165px;border-radius:7px;background:#F2EFE8;border:1px solid #ECE7DD;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--p);font-size:1.35rem;font-weight:600;letter-spacing:.18em}
   .thumb img{width:100%;height:100%;object-fit:cover}
-  .prod-title{font-size:1.12rem;font-weight:800;color:var(--t);line-height:1.25}
-  .price{font-size:1.28rem;font-weight:800;color:var(--pd)}
-  .tag{display:inline-block;font-size:.86rem;font-weight:700;padding:3px 10px;border-radius:7px;background:#E8F5E9;color:var(--pd);width:fit-content}
-  .btn{background:var(--p);color:#fff;border:none;padding:11px 14px;border-radius:10px;font-weight:700;font-size:1rem;cursor:pointer;margin-top:auto}
-  .btn-wa{background:#1FA855;width:100%;margin-top:10px}
-  .drawer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;justify-content:flex-end}
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:4px;background:#EEF3F0;color:var(--pd);width:fit-content}
+  .prod-title{font-size:1.02rem;font-weight:600;color:var(--t);line-height:1.35}
+  .price{font-size:1.15rem;font-weight:700;color:var(--pd);margin-top:auto}
+  .btn{background:var(--pd);color:#fff;border:1px solid var(--pd);padding:10px 14px;border-radius:6px;font-weight:600;font-size:.9rem;letter-spacing:.03em;cursor:pointer;transition:.15s}
+  .btn:hover{background:var(--p);border-color:var(--p)}
+  .btn-accent{background:var(--a);border-color:var(--a)}
+  .btn-accent:hover{background:#9E5B39;border-color:#9E5B39}
+  .btn-wa{background:#1F8A4C;border-color:#1F8A4C;width:100%;margin-top:12px}
+  .drawer{display:none;position:fixed;inset:0;background:rgba(20,26,23,.5);z-index:50;justify-content:flex-end}
   .drawer.open{display:flex}
-  .panel{background:#fff;width:100%;max-width:400px;height:100%;padding:18px;display:flex;flex-direction:column}
-  .items{flex:1;overflow-y:auto;margin:10px 0}
-  .row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--b)}
-  input{width:100%;padding:10px;border:1px solid var(--b);border-radius:9px;margin-top:6px;font-size:1rem}
+  .panel{background:#fff;width:100%;max-width:400px;height:100%;padding:22px;display:flex;flex-direction:column;border-left:1px solid var(--b)}
+  .items{flex:1;overflow-y:auto;margin:12px 0}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--b)}
+  input{width:100%;padding:10px 12px;border:1px solid var(--b);border-radius:6px;margin-top:8px;font-size:.95rem}
 </style>
 </head>
 <body>
 <header>
-  <b style="font-size:1.25rem">🌿 Salud Al Natural</b>
-  <button class="btn" style="background:var(--a);margin-top:0" onclick="toggleCart(true)">🛒 Pedido (<span id="cnt">0</span>)</button>
+  <span class="brand">Salud Al Natural</span>
+  <button class="btn btn-accent" onclick="toggleCart(true)">Pedido (<span id="cnt">0</span>)</button>
 </header>
 
 <section class="hero">
-  <img id="heroImg" src="./tienda.jpg?v=4" alt="Salud Al Natural tienda física">
+  <img id="heroImg" src="./tienda.jpg?v=5" alt="Salud Al Natural tienda física">
   <div class="hero-box">
     <h1>Salud Al Natural</h1>
-    <p>Tienda naturista· Pedido ordenado por WhatsApp</p>
+    <p>Tienda naturista · Precios en COP · Pedido ordenado por WhatsApp</p>
   </div>
 </section>
 
@@ -58,15 +65,15 @@
   <div class="panel">
     <div style="display:flex;justify-content:space-between;align-items:center">
       <h3>Tu Pedido</h3>
-      <button class="btn" style="margin-top:0" onclick="toggleCart(false)">✕</button>
+      <button class="btn" style="padding:6px 10px" onclick="toggleCart(false)">Cerrar</button>
     </div>
     <div class="items" id="cartItems"></div>
     <input id="cliNombre" placeholder="Tu nombre">
     <input id="cliDir" placeholder="Barrio / dirección en Colombia">
-    <div style="display:flex;justify-content:space-between;font-size:1.25rem;font-weight:800;margin-top:10px">
-      <span>Total:</span><span id="totalTxt">$0</span>
+    <div style="display:flex;justify-content:space-between;font-size:1.15rem;font-weight:700;margin-top:12px">
+      <span>Total</span><span id="totalTxt">$0</span>
     </div>
-    <button class="btn btn-wa" onclick="enviarWA()">📲 Enviar pedido por WhatsApp</button>
+    <button class="btn btn-wa" onclick="enviarWA()">Enviar pedido por WhatsApp</button>
   </div>
 </div>
 
@@ -75,16 +82,11 @@ const API = 'https://script.google.com/macros/s/AKfycbw-hFSnN85f7Khlx_5iDiNvgN1O
 const WA_PHONE = '573000000000';
 const fmt = n => '$' + Math.round(Number(n)||0).toLocaleString('es-CO');
 
-// Prueba rutas comunes de imagen en GitHub Pages
 (() => {
   const img = document.getElementById('heroImg');
-  const candidates = ['./tienda.jpg?v=4', './tienda.jpg.jpg?v=4', './Tienda.jpg?v=4'];
+  const candidates = ['./tienda.jpg?v=5', './tienda.jpg.jpg?v=5', './Tienda.jpg?v=5'];
   let idx = 0;
-  img.onerror = () => {
-    idx++;
-    if (idx < candidates.length) img.src = candidates[idx];
-    else img.remove();
-  };
+  img.onerror = () => { idx++; if (idx < candidates.length) img.src = candidates[idx]; else img.remove(); };
 })();
 
 const SEED_PRODS = [
@@ -111,7 +113,7 @@ const SEED_PRODS = [
 ];
 
 let PRODS = [], CART = [], FILTER = 'Todos';
-
+const initials = s => String(s||'SN').split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 function toggleCart(open){ document.getElementById('drawer').classList.toggle('open', open); }
 
 async function loadCatalog(){
@@ -119,9 +121,7 @@ async function loadCatalog(){
     const r = await fetch(API + '?action=catalogo');
     const d = await r.json();
     PRODS = (d.productos || []).filter(p => Number(p.stock) > 0);
-  } catch (e) {
-    PRODS = [];
-  }
+  } catch (e) { PRODS = []; }
   renderFilters(); renderGrid();
 }
 
@@ -129,26 +129,17 @@ async function seedInventario(){
   if (!confirm('¿Cargar 20 productos naturales de prueba a tu Google Sheet (Inventario)?')) return;
   for (let i = 0; i < SEED_PRODS.length; i++) {
     const [nombre, categoria, costo, precio, stock, etiqueta] = SEED_PRODS[i];
-    await fetch(API, {
-      method: 'POST',
-      body: JSON.stringify({
-        action: 'saveProducto',
-        id: 'DEMO-' + (i + 1),
-        nombre, categoria, proveedor: 'Demo Colombia',
-        costo, precio, stock, stockMin: 5,
-        vencimiento: '2027-12-31', etiqueta, visibleWeb: true, imagen: ''
-      })
-    });
+    await fetch(API, { method: 'POST', body: JSON.stringify({
+      action:'saveProducto', id:'DEMO-'+(i+1), nombre, categoria, proveedor:'Demo Colombia',
+      costo, precio, stock, stockMin:5, vencimiento:'2027-12-31', etiqueta, visibleWeb:true, imagen:''
+    })});
   }
-  alert('20 productos cargados al Inventario. Ya puedes editarlos o borrarlos desde pos.html o Google Sheets.');
-  loadCatalog();
+  alert('20 productos cargados al Inventario.'); loadCatalog();
 }
 
 function renderFilters(){
   const tags = ['Todos','Nuevo','Más vendido','Destacado'];
-  const btns = tags.map(t =>
-    `<button class="chip ${FILTER===t?'active':''}" onclick="FILTER='${t}';renderFilters();renderGrid()">${t}</button>`
-  ).join('');
+  const btns = tags.map(t => `<button class="chip ${FILTER===t?'active':''}" onclick="FILTER='${t}';renderFilters();renderGrid()">${t}</button>`).join('');
   const seedBtn = PRODS.length ? '' : `<button class="chip" style="border-color:var(--a);color:var(--a)" onclick="seedInventario()">+ Cargar 20 demo al Sheet</button>`;
   document.getElementById('filters').innerHTML = btns + seedBtn;
 }
@@ -157,11 +148,11 @@ function renderGrid(){
   const list = FILTER==='Todos' ? PRODS : PRODS.filter(p => String(p.etiqueta||'').toLowerCase()===FILTER.toLowerCase());
   document.getElementById('grid').innerHTML = list.length ? list.map(p => `
     <div class="card">
-      <div class="thumb">${p.imagen ? `<img src="${p.imagen}" alt="${p.nombre}" onerror="this.parentElement.textContent='🌿'">` : '🌿'}</div>
+      <div class="thumb">${p.imagen ? `<img src="${p.imagen}" alt="${p.nombre}" onerror="this.parentElement.textContent='${initials(p.nombre)}'">` : initials(p.nombre)}</div>
       ${p.etiqueta ? `<span class="tag">${p.etiqueta}</span>` : ''}
       <div class="prod-title">${p.nombre}</div>
-      <span class="price">${fmt(p.precio)}</span>
-      <button class="btn" onclick='add("${p.id}")'>Agregar</button>
+      <div class="price">${fmt(p.precio)}</div>
+      <button class="btn" onclick='add("${p.id}")'>Agregar al pedido</button>
     </div>
   `).join('') : '<p>Inventario vacío en la web. Usa <b>+ Cargar 20 demo al Sheet</b> o agrega productos desde <code>pos.html</code>.</p>';
 }
@@ -180,8 +171,8 @@ function renderCart(){
   document.getElementById('cartItems').innerHTML = CART.length ? CART.map((c,i)=>{
     const sub = c.precio*c.qty; total += sub;
     return `<div class="row"><div><b>${c.nombre}</b><br><small>${fmt(c.precio)} x ${c.qty}</small></div>
-      <div><button class="btn" style="padding:4px 8px;margin-top:0" onclick="CART[${i}].qty--;if(!CART[${i}].qty)CART.splice(${i},1);renderCart()">-</button>
-      <button class="btn" style="padding:4px 8px;margin-top:0" onclick="CART[${i}].qty++;renderCart()">+</button></div></div>`;
+      <div><button class="btn" style="padding:4px 9px" onclick="CART[${i}].qty--;if(!CART[${i}].qty)CART.splice(${i},1);renderCart()">-</button>
+      <button class="btn" style="padding:4px 9px" onclick="CART[${i}].qty++;renderCart()">+</button></div></div>`;
   }).join('') : '<p style="color:var(--m)">Carrito vacío</p>';
   document.getElementById('totalTxt').textContent = fmt(total);
 }
