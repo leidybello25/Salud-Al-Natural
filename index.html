@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Salud Al Natural · Tienda</title>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#3B5E4F">
 <style>
   :root { --bg:#F6F3EB; --card:#FFFFFF; --p:#3B5E4F; --pd:#2B463B; --a:#B56B45; --t:#232926; --m:#66706A; --b:#DFD9CE; }
   *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
@@ -52,7 +54,7 @@
 </header>
 
 <section class="hero">
-  <img id="heroImg" src="./tienda.jpg?v=10" alt="Salud Al Natural">
+  <img id="heroImg" src="./tienda.jpg?v=11" alt="Salud Al Natural">
   <div class="hero-box">
     <h1>Salud Al Natural</h1>
     <p>Tienda naturista · Precios en COP · Pedido por WhatsApp</p>
@@ -88,7 +90,7 @@
 
 <script>
 const API = 'https://script.google.com/macros/s/AKfycbw-hFSnN85f7Khlx_5iDiNvgN1OBYmdF-VPSdcHJpiPYy38KvrR9gvXquUz6lgBqha4AA/exec';
-const WA_PHONE = '573000000000';
+let WA_PHONE = localStorage.getItem('sn_wa_phone') || '573000000000';
 const fmt = n => '$' + Math.round(Number(n)||0).toLocaleString('es-CO');
 const initials = s => String(s||'SN').split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 
@@ -97,17 +99,15 @@ function fixImgUrl(u) {
   const m = u.match(/\/d\/([a-zA-Z0-9_-]+)/) || u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
   return (u.includes('drive.google.com') && m) ? 'https://lh3.googleusercontent.com/d/' + m[1] : u;
 }
-
 function getInvima(p) {
   if (p.invima) return String(p.invima).trim();
-  const n = String(p.notas || '');
-  const m = n.match(/INVIMA:\s*([^\n|]+)/i);
+  const m = String(p.notas || '').match(/INVIMA:\s*([^\n|]+)/i);
   return m ? m[1].trim() : '';
 }
 
 (() => {
   const img = document.getElementById('heroImg');
-  const cands = ['./tienda.jpg?v=10','./tienda.jpg.jpg?v=10','./Tienda.jpg?v=10'];
+  const cands = ['./tienda.jpg?v=11','./tienda.jpg.jpg?v=11','./Tienda.jpg?v=11'];
   let i = 0;
   img.onerror = () => { i++; if(i<cands.length) img.src=cands[i]; else img.remove(); };
 })();
@@ -127,6 +127,10 @@ async function loadCatalog(){
   try {
     const r = await fetch(API + '?action=catalogo');
     const d = await r.json();
+    if (d.whatsapp) {
+      WA_PHONE = String(d.whatsapp).replace(/\D/g,'') || WA_PHONE;
+      localStorage.setItem('sn_wa_phone', WA_PHONE);
+    }
     PRODS = (d.productos || []).filter(p => Number(p.stock) > 0);
   } catch(e){ PRODS = []; }
   renderFilters(); renderGrid();
@@ -207,6 +211,7 @@ function enviarWA(){
   window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
 }
 
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
 loadCatalog();
 </script>
 </body>
