@@ -1,0 +1,13 @@
+{
+  "name": "Salud Al Natural",
+  "short_name": "SaludNatural",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F3EB",
+  "theme_color": "#3B5E4F",
+  "icons": [
+    { "src": "./tienda.jpg", "sizes": "192x192", "type": "image/jpeg" },
+    { "src": "./tienda.jpg", "sizes": "512x512", "type": "image/jpeg" }
+  ]
+}
