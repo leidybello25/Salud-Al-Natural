@@ -22,8 +22,7 @@
   .chip.active{background:var(--p);color:#fff;border-color:var(--p)}
   .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   @media(min-width:768px){.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}.wrap{padding:24px 20px}}
-  .card{background:var(--card);border:1px solid var(--b);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px;cursor:pointer;transition:.15s}
-  .card:hover{border-color:var(--p);transform:translateY(-2px)}
+  .card{background:var(--card);border:1px solid var(--b);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px;cursor:pointer}
   .thumb{aspect-ratio:4/3;border-radius:8px;background:#F2EFE8;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--p);font-weight:700;font-size:1rem}
   .thumb img{width:100%;height:100%;object-fit:cover}
   .tag{font-size:.66rem;font-weight:700;text-transform:uppercase;padding:3px 6px;border-radius:4px;background:#EEF3F0;color:var(--pd);width:fit-content}
@@ -42,6 +41,8 @@
   .items{flex:1;overflow-y:auto;margin:10px 0}
   .row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--b)}
   input{width:100%;padding:9px 11px;border:1px solid var(--b);border-radius:6px;margin-top:8px;font-size:.92rem}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--pd);color:#fff;padding:10px 16px;border-radius:8px;font-size:.86rem;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:90}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -51,7 +52,7 @@
 </header>
 
 <section class="hero">
-  <img id="heroImg" src="./tienda.jpg?v=9" alt="Salud Al Natural">
+  <img id="heroImg" src="./tienda.jpg?v=10" alt="Salud Al Natural">
   <div class="hero-box">
     <h1>Salud Al Natural</h1>
     <p>Tienda naturista · Precios en COP · Pedido por WhatsApp</p>
@@ -83,6 +84,8 @@
   </div>
 </div>
 
+<div class="toast" id="toast">Agregado al pedido</div>
+
 <script>
 const API = 'https://script.google.com/macros/s/AKfycbw-hFSnN85f7Khlx_5iDiNvgN1OBYmdF-VPSdcHJpiPYy38KvrR9gvXquUz6lgBqha4AA/exec';
 const WA_PHONE = '573000000000';
@@ -104,14 +107,21 @@ function getInvima(p) {
 
 (() => {
   const img = document.getElementById('heroImg');
-  const cands = ['./tienda.jpg?v=9','./tienda.jpg.jpg?v=9','./Tienda.jpg?v=9'];
+  const cands = ['./tienda.jpg?v=10','./tienda.jpg.jpg?v=10','./Tienda.jpg?v=10'];
   let i = 0;
   img.onerror = () => { i++; if(i<cands.length) img.src=cands[i]; else img.remove(); };
 })();
 
-let PRODS = [], CART = [], FILTER = 'Todos';
+let PRODS = [], CART = [], FILTER = 'Todos', toastTimer;
 const toggleCart = o => document.getElementById('drawer').classList.toggle('open', o);
 const closeModal = () => document.getElementById('prodModal').classList.remove('open');
+
+function showToast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 1400);
+}
 
 async function loadCatalog(){
   try {
@@ -161,7 +171,7 @@ function openProd(id){
     ${inv ? `<p style="color:var(--pd);font-size:.88rem;font-weight:700;margin-top:4px">Registro INVIMA: ${inv}</p>` : ''}
     ${p.vencimiento ? `<p style="color:var(--m);font-size:.86rem">Vence: ${p.vencimiento}</p>` : ''}
     <div style="font-size:1.4rem;font-weight:800;color:var(--pd);margin:14px 0">${fmt(p.precio)}</div>
-    <button class="btn btn-wa" onclick='add("${p.id}");closeModal();toggleCart(true)'>Agregar al pedido</button>
+    <button class="btn btn-wa" onclick='add("${p.id}");closeModal()'>Agregar al pedido</button>
   `;
   document.getElementById('prodModal').classList.add('open');
 }
@@ -172,6 +182,7 @@ function add(id){
   const ex = CART.find(x => x.id===id);
   if(ex) ex.qty++; else CART.push({id:p.id, nombre:p.nombre, precio:Number(p.precio)||0, qty:1});
   renderCart();
+  showToast('Agregado: ' + p.nombre);
 }
 
 function renderCart(){
